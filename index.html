@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Madar | Your daily tasks</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='15' fill='%235f8fff'/><circle cx='21' cy='13' r='12' fill='%23070a12'/></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="welcoming">
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <canvas id="rocks" aria-hidden="true"></canvas>
+
+  <div id="welcome">
+    <canvas class="big" id="earth" width="960" height="960" role="img" aria-label="Rotating Earth"></canvas>
+    <h1>Welcome to your universe</h1>
+    <button id="start">Get Started</button>
+  </div>
+
+  <header>
+    <div class="brand"><i></i>Madar</div>
+    <nav><a href="#home">Today</a><a href="#stats">Progress</a><a href="#plan">90 Days</a></nav>
+  </header>
+
+  <main>
+    <div id="home">
+      <p id="cheer" class="headline" aria-live="polite"></p>
+      <section id="calendar">
+        <div class="calbar">
+          <h2 id="month"></h2>
+          <input type="date" id="jump" aria-label="Jump to a date">
+          <button id="todayBtn">Today</button>
+        </div>
+        <div class="strip">
+          <button id="prev" aria-label="Previous week">‹</button>
+          <div id="days"></div>
+          <button id="next" aria-label="Next week">›</button>
+        </div>
+      </section>
+      <div id="grid"></div>
+    </div>
+
+    <div id="stats" hidden>
+      <div class="weekbar">
+        <button id="prevWeek" aria-label="Previous week">‹</button>
+        <h2 id="range"></h2>
+        <button id="nextWeek" aria-label="Next week">›</button>
+      </div>
+      <p id="verdict" class="headline"></p>
+      <div class="report">
+        <section><h3>Your orbits</h3><svg id="rings" viewBox="0 0 220 220"></svg><div id="legend"></div></section>
+        <section><h3>Day by day</h3><div id="matrix"></div></section>
+        <section class="wide"><h3>Weekly curve</h3><svg id="trend" viewBox="0 0 700 220"></svg></section>
+      </div>
+      <div id="facts"></div>
+    </div>
+
+    <div id="plan" hidden>
+      <div id="planSetup">
+        <p class="headline">Ninety days can change your whole orbit.</p>
+        <form id="planForm">
+          <label>Start date<input type="date" id="planFrom" min="2020-01-01" max="2100-12-31" required></label>
+          <label>End date<input type="date" id="planTo" min="2020-01-01" max="2100-12-31" required></label>
+          <p id="planHint" aria-live="polite"></p>
+          <button id="planStart">Start</button>
+        </form>
+      </div>
+      <div id="planBoard" hidden>
+        <p id="planTitle" class="headline"></p>
+        <p id="planRange"></p>
+        <div id="planBar"><i></i></div>
+        <div id="planFacts"></div>
+        <div id="planGrid"></div>
+        <div id="planActions">
+          <button id="planReplay" type="button">Celebrate again</button>
+          <button id="planEdit" type="button">Change dates</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="party" aria-labelledby="partyTitle">
+    <canvas id="fireworks" aria-hidden="true"></canvas>
+    <div class="party-card">
+      <div class="system">
+        <canvas data-planet="jupiter" aria-hidden="true"></canvas>
+        <canvas data-planet="neptune" aria-hidden="true"></canvas>
+        <canvas data-planet="venus" aria-hidden="true"></canvas>
+        <b id="partyNum"></b>
+      </div>
+      <h2 id="partyTitle"></h2>
+      <p id="partyText"></p>
+      <div class="party-actions">
+        <button id="partyClose" type="button">Continue</button>
+        <button id="partyView" type="button">See my days</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+  <script src="plan.js"></script>
+  <script src="earth.js"></script>
+  <script src="planets.js"></script>
+  <script src="sky.js"></script>
+  <script src="fx.js"></script>
+</body>
+</html>
